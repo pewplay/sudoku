@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Sudoku",
-  "description": "Fill the 9×9 grid so every row, column and box holds the digits 1 to 9 in this clean, free Sudoku with four difficulty levels.",
-  "about": "Sudoku is the classic number logic puzzle, here in a clean and distraction-free version that fills your whole screen. Every game deals a freshly generated 9×9 puzzle with exactly one solution, at the difficulty you choose: Easy, Medium, Hard or Expert. Your job is to fill the empty cells so that each row, each column and each 3×3 box contains the numbers 1 to 9 exactly once.\n\nTap a cell and pick a digit on the big number pad, or just type on your keyboard. The board highlights the row, column and box of the selected cell and every matching number, and any digit that clashes with another one turns red straight away. Notes mode lets you pencil in candidates, placing a digit clears it from the notes around it, and Undo takes back any move. The pad shows how many of each digit are still missing, the timer tracks your solve, and your best time for each level is saved.\n\nYour puzzle is saved automatically, so you can close the page and carry on later. It is a relaxing way to train your logic for a few minutes, whether you are new to Sudoku or solve one every morning.",
-  "howToPlay": "Select an empty cell and choose a number on the pad (or type 1–9). Each row, column and 3×3 box must contain the digits 1 to 9 with no repeats; conflicting numbers are shown in red. Switch on Notes to jot candidates in a cell. Fill all 81 cells without conflicts to solve the puzzle, then pick a difficulty for the next one.",
+  "description": "Fill the 9×9 grid so every row, column and box holds 1 to 9 exactly once, in a free Sudoku where every generated puzzle has exactly one solution.",
+  "about": "Sudoku is the classic number-logic puzzle: a 9×9 grid, some digits given, and one rule — every row, every column and every 3×3 box must end up holding the digits 1 to 9 exactly once.\n\nEvery grid here is generated fresh on your device and then checked by a solver, so it always has exactly one solution: logic alone is enough, no guessing required. Gentle deals more clues with endless hints and no mistake limit, Classic tightens the grid to 3 hints and 3 mistakes, and Expert goes sparsest of all with a single hint and a score-and-a-half. There is also a Daily puzzle, the same grid for everyone each day, with a streak to protect.\n\nTap a cell and pick a digit, or type 1–9. Notes mode pencils in candidates, placing a digit clears it from the notes around it, and the pad counts how many of each digit are still missing. A wrong digit costs a mistake and breaks your streak, right digits in a row build it up, and hints reveal a cell when you are truly stuck. Your puzzle, timer and best scores save automatically, so you can close the page mid-grid and carry on later.",
+  "howToPlay": "Select an empty cell and choose a digit on the pad or keyboard. Each row, column and 3×3 box must contain 1–9 with no repeats; a clashing digit is marked with a ✕. Switch on Notes to pencil in candidates, use Undo to take a move back and Hint to reveal a cell. Fill all 81 cells correctly to solve the grid — in Classic and Expert, three mistakes lock it.",
   "controls": [
     {
       "input": "Click / Tap cell",
@@ -11,7 +11,7 @@
     },
     {
       "input": "Number pad / 1–9",
-      "action": "Place a number in the selected cell (again to remove it)"
+      "action": "Place a digit (tap again to remove it)"
     },
     {
       "input": "Arrow keys",
@@ -26,24 +26,32 @@
       "action": "Toggle a note without switching mode"
     },
     {
-      "input": "Erase / Delete / Backspace / 0",
+      "input": "Erase / Delete / Backspace",
       "action": "Clear the selected cell"
     },
     {
-      "input": "Undo / Ctrl+Z",
+      "input": "Undo / U / Ctrl+Z",
       "action": "Undo the last move"
     },
     {
-      "input": "New Game",
-      "action": "Start a new puzzle and choose the difficulty"
+      "input": "Hint / H",
+      "action": "Reveal the selected cell (limited in Classic and Expert)"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause or resume (grid hidden, timer stopped)"
+    },
+    {
+      "input": "M",
+      "action": "Mute or unmute"
     }
   ],
   "tips": [
-    "Start with rows, columns or boxes that already have many digits: the missing ones are easier to find.",
-    "Select a number already on the board to see every place it appears, highlighted in blue.",
-    "The small counter on each pad key shows how many of that digit are still missing.",
-    "Use notes to mark two or three candidates in tricky cells instead of guessing; placing a digit removes it from nearby notes.",
-    "A red number clashes with another one in its row, column or box, so fix it before moving on."
+    "Start where a row, column or box is nearly full: the missing digits have fewer places to hide.",
+    "Every puzzle has exactly one solution, so if two digits both seem to fit, look for the clue that rules one out.",
+    "Use notes for two or three candidates in tricky cells instead of guessing; placing a digit clears it from nearby notes.",
+    "The small counter on each pad key shows how many of that digit are still missing — a ✓ means it is done.",
+    "Select a digit already on the board to light up every place it appears."
   ],
   "faq": [
     {
@@ -51,16 +59,20 @@
       "answer": "Yes. Sudoku is completely free and runs in your browser, with no download or sign-up."
     },
     {
-      "question": "Can I play Sudoku on my phone or tablet?",
-      "answer": "Yes. The board fills the screen in portrait or landscape and you play entirely by tapping cells and the large on-screen number pad, with no keyboard needed."
+      "question": "Does every puzzle have a single solution?",
+      "answer": "Yes. Each grid is generated fresh and verified by a solver to have exactly one solution, at every difficulty."
     },
     {
-      "question": "Do I get a new puzzle every time?",
-      "answer": "Yes. Each game generates a new puzzle with a single solution at the difficulty you pick: Easy, Medium, Hard or Expert."
+      "question": "Can I play Sudoku on my phone or tablet?",
+      "answer": "Yes. Tap cells and use the big number pad; it works in portrait and landscape with no keyboard needed."
+    },
+    {
+      "question": "What is the Daily puzzle?",
+      "answer": "One Classic grid per day, the same for everyone, generated from the date. Solving it builds your daily streak."
     },
     {
       "question": "Is my progress saved?",
-      "answer": "Yes. The current puzzle, your notes and the timer are saved in your browser, along with your best time for each difficulty."
+      "answer": "Yes. The current puzzle, notes and timer are saved in your browser, along with best score and time per mode."
     }
   ],
   "category": "Puzzle",
@@ -69,7 +81,8 @@
     "logic",
     "numbers",
     "brain teaser",
-    "classic"
+    "classic",
+    "daily"
   ],
   "author": "PewPlay",
   "playMode": "SinglePlayer",
