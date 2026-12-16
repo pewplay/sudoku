@@ -18,7 +18,8 @@ Select an empty cell and choose a digit on the pad or keyboard. Each row, column
 | Erase / Delete / Backspace | Clear the selected cell |
 | Undo / U / Ctrl+Z | Undo the last move |
 | Hint / H | Reveal the selected cell (limited in Classic and Expert) |
-| Esc / P | Pause or resume (grid hidden, timer stopped) |
+| Esc / P | Pause or resume (grid hidden, timer stopped); in fullscreen, Esc leaves fullscreen first |
+| Red button (top-right) | Enter or leave fullscreen (also from the menu) |
 | M | Mute or unmute |
 
 ## Run it locally

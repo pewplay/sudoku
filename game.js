@@ -243,12 +243,16 @@
       btn.classList.toggle('done', missing <= 0);
       btn.setAttribute('aria-label', 'Place ' + (idx + 1) + ', ' + Math.max(missing, 0) + ' still missing');
     });
-    $('stat-mode').textContent = (S.daily ? '★ Daily' : MODES[S.mode].label);
-    $('stat-time').textContent = fmtTime(S.seconds);
-    $('stat-mistakes').textContent = S.mistakes +
+    $('hud-mode-name').textContent = (S.daily ? '★ Daily' : MODES[S.mode].label) +
+      (S.mode === 'expert' && !S.daily ? ' ×1.5' : '');
+    $('hud-mode-sub').textContent = S.clues + ' clues · ' + left + ' cells left · ' +
+      (S.hintsLeft === Infinity ? 'endless hints' : S.hintsLeft + (S.hintsLeft === 1 ? ' hint' : ' hints') + ' left') +
+      ' · 1–9 once each';
+    $('sb-time').textContent = fmtTime(S.seconds);
+    $('sb-mistakes').textContent = S.mistakes +
       (MODES[S.mode].mistakeLimit === Infinity ? '' : '/' + MODES[S.mode].mistakeLimit);
-    $('stat-score').textContent = S.score.toLocaleString('en-GB');
-    $('stat-left').textContent = left;
+    $('sb-score').textContent = S.score.toLocaleString('en-GB');
+    $('sb-progress-fill').style.width = Math.round((81 - left) / 81 * 100) + '%';
     $('btn-hint').setAttribute('aria-label', 'Hint' +
       (S.hintsLeft === Infinity ? ' (unlimited)' : ' (' + S.hintsLeft + ' left)'));
     $('btn-notes').setAttribute('aria-pressed', S.notesMode ? 'true' : 'false');
@@ -301,6 +305,7 @@
   function showPlay() {
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
+    $('btn-pause').classList.remove('hidden');
     hideOverlay();
     boardEl.style.filter = '';
   }
@@ -484,6 +489,7 @@
     boardEl.style.filter = '';
     hideOverlay();
     $('play').classList.add('hidden');
+    $('btn-pause').classList.add('hidden');
     $('start').classList.remove('hidden');
     refreshContinue(); refreshRecord();
   });
@@ -491,7 +497,7 @@
   setInterval(function () {
     if (S && !S.paused && !S.over && !$('play').classList.contains('hidden')) {
       S.seconds++;
-      $('stat-time').textContent = fmtTime(S.seconds);
+      $('sb-time').textContent = fmtTime(S.seconds);
       if (S.seconds % 10 === 0) saveGame();
     }
   }, 1000);
@@ -523,6 +529,7 @@
   });
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && fsElement()) return; // Esc esce dal fullscreen, niente pausa
     if ($('play').classList.contains('hidden')) return;
     var overlayOpen = !$('overlay').classList.contains('hidden');
     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') {
@@ -551,18 +558,12 @@
   });
 
   /* ---------- start screen ---------- */
-  function refreshModes() {
-    document.querySelectorAll('[data-mode]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.dataset.mode === settings.mode ? 'true' : 'false');
-      btn.classList.toggle('active', btn.dataset.mode === settings.mode);
-    });
-  }
-  document.querySelectorAll('[data-mode]').forEach(function (btn) {
+  document.querySelectorAll('[data-start-mode]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      settings.mode = btn.dataset.mode; saveSettings(); refreshModes(); refreshRecord();
+      settings.mode = btn.dataset.startMode; saveSettings(); refreshRecord();
+      startGame(settings.mode);
     });
   });
-  $('btn-play').addEventListener('click', function () { startGame(settings.mode); });
   $('btn-daily').addEventListener('click', function () {
     startGame('classic', { daily: true, seed: dailySeed() });
   });
@@ -589,7 +590,34 @@
     $('record').textContent = parts.length ? parts.join('   ·   ') :
       'Gentle for a coffee break, Expert when you mean it. Progress saves on this device.';
   }
-  refreshModes(); refreshContinue(); refreshRecord(); refreshSound();
+  refreshContinue(); refreshRecord(); refreshSound();
+
+
+  /* ---------- fullscreen: pulsante rosso dentro il gioco, anche in menu ---------- */
+  /* Safari iPhone non ha il fullscreen degli elementi: pulsante nascosto.
+     Se la richiesta viene rifiutata (iframe senza allowfullscreen) si nasconde. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
 
   /* ---------- test / screenshot hooks ---------- */
   function arrange(kind) {
