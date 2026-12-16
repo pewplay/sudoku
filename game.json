@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Sudoku",
   "description": "Fill the 9×9 grid so every row, column and box holds 1 to 9 exactly once, in a free Sudoku where every generated puzzle has exactly one solution.",
-  "about": "Sudoku is the classic number-logic puzzle: a 9×9 grid, some digits given, and one rule — every row, every column and every 3×3 box must end up holding the digits 1 to 9 exactly once.\n\nEvery grid here is generated fresh on your device and then checked by a solver, so it always has exactly one solution: logic alone is enough, no guessing required. Gentle deals more clues with endless hints and no mistake limit, Classic tightens the grid to 3 hints and 3 mistakes, and Expert goes sparsest of all with a single hint and a score-and-a-half. There is also a Daily puzzle, the same grid for everyone each day, with a streak to protect.\n\nTap a cell and pick a digit, or type 1–9. Notes mode pencils in candidates, placing a digit clears it from the notes around it, and the pad counts how many of each digit are still missing. A wrong digit costs a mistake and breaks your streak, right digits in a row build it up, and hints reveal a cell when you are truly stuck. Your puzzle, timer and best scores save automatically, so you can close the page mid-grid and carry on later.",
+  "about": "Sudoku is the classic number-logic puzzle: a 9×9 grid, some digits given, and one rule — every row, every column and every 3×3 box must end up holding the digits 1 to 9 exactly once.\n\nEvery grid here is generated fresh on your device and then checked by a solver, so it always has exactly one solution: logic alone is enough, no guessing required. Gentle deals more clues with endless hints and no mistake limit, Classic tightens the grid to 3 hints and 3 mistakes, and Expert goes sparsest of all with a single hint and a score-and-a-half. There is also a Daily puzzle, the same grid for everyone each day, with a streak to protect.\n\nThe grid sits on a sheet of newspaper on a sage desk: printed clues in ink, your digits in green pen. Mode sits top-left, score, mistakes and time are big at the top centre with a progress bar, and the red button top-right switches fullscreen on or off. Tap a cell and pick a digit, or type 1–9. Notes mode pencils in candidates, placing a digit clears it from the notes around it, and the pad counts how many of each digit are still missing. A wrong digit costs a mistake and breaks your streak, right digits in a row build it up, and hints reveal a cell when you are truly stuck. Your puzzle, timer and best scores save automatically, so you can close the page mid-grid and carry on later.",
   "howToPlay": "Select an empty cell and choose a digit on the pad or keyboard. Each row, column and 3×3 box must contain 1–9 with no repeats; a clashing digit is marked with a ✕. Switch on Notes to pencil in candidates, use Undo to take a move back and Hint to reveal a cell. Fill all 81 cells correctly to solve the grid — in Classic and Expert, three mistakes lock it.",
   "controls": [
     {
@@ -39,11 +39,15 @@
     },
     {
       "input": "Esc / P",
-      "action": "Pause or resume (grid hidden, timer stopped)"
+      "action": "Pause or resume (grid hidden, timer stopped); in fullscreen, Esc leaves fullscreen first"
     },
     {
       "input": "M",
       "action": "Mute or unmute"
+    },
+    {
+      "input": "Red button (top-right)",
+      "action": "Enter or leave fullscreen (also from the menu)"
     }
   ],
   "tips": [
@@ -64,7 +68,7 @@
     },
     {
       "question": "Can I play Sudoku on my phone or tablet?",
-      "answer": "Yes. Tap cells and use the big number pad; it works in portrait and landscape with no keyboard needed."
+      "answer": "Yes. Tap cells and use the big number pad; it works in portrait and landscape with no keyboard needed, and the red button top-right gives you fullscreen where the browser supports it."
     },
     {
       "question": "What is the Daily puzzle?",
